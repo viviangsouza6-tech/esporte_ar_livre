@@ -36,7 +36,41 @@ export class AtletaServiceService {
 
         return this.http.post<Atleta>(urlApi, atleta)
     }
+
+     //CALCULA A IDADE DO ATLETA
+  calcularIdade(datanascimento: string): number {
+    const nascimento = new Date(datanascimento + "T00:00:00")
+
+    //PEGA A DATA ATUAL
+    const hoje = new Date()
+
+     //CALCULA A IDADE INICIAL
+    //PEGA O ANO ATUAL E DIMINUI O ANO DE NASCIMENTO
+
+    let idade = hoje.getFullYear() - nascimento.getFullYear()
+    
+    //VERIFICA SE A PESSOA FEZ ANIVERSÁRIO ESSE ANO
+    if (
+      //VERIFICA SE O MÊS ATUAL É ANTES DO MÊS DO NASCIMETO
+      hoje.getMonth() < nascimento.getMonth() ||
+
+      //SE FOR O MESMO MÊS, VERIFICA O DIA
+      (
+        hoje.getMonth() === nascimento.getMonth() &&
+        hoje.getDate() < nascimento.getDate()
+      )
+    ) {
+
+      //SE AINDA NÃO FEZ ANIVERSÁRIO, DIMINUI 1 ANO
+      idade--
+    }
+
+    //DEVOLVE A IDADE QUE FOI CALCULADA
+    return idade
+  }
 }
+
+
 
 /*DECLARANDO ARRAY atletas
   private atletas: Atleta[] = []
