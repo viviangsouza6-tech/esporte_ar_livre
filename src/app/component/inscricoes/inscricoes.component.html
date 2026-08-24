@@ -2,14 +2,59 @@
     <h2>Inscrição na Corrida</h2>
 
     <form id="form-inscricao">
+
         <label for="atletacadastrado">Atleta Cadastrado</label>
-        <input type="text" name="atletacadastrado" id="atletacadastrado" placeholder="Selecione o atleta (ou Digite o CPF)">
+        <input type="text" name="atletacadastrado" id="atletacadastrado"
+               placeholder="Selecione o atleta (ou digite o CPF)">
+
+        <label for="cpf">Ou Buscar por CPF</label>
+        <input type="text" name="cpf" id="cpf"
+               placeholder="000.000.000-00">
 
         <label for="corridaescolhida">Corrida Escolhida</label>
-        <input type="text" name="corridaescolhida" id="corridaescolhida" placeholder="Maratona Noturna da Cidade">
+        <input type="text" name="corridaescolhida" id="corridaescolhida"
+               placeholder="Circuito das Estações - Etapa Verão (15/11/2026)">
+
+        <label>Distância da Prova</label>
+
+        <div id="distancias">
+            <label>
+                <input type="radio" name="distancia" value="5km">
+                5km
+            </label>
+
+            <label>
+                <input type="radio" name="distancia" value="10km">
+                10km
+            </label>
+
+            <label>
+                <input type="radio" name="distancia" value="25km">
+                25km
+            </label>
+        </div>
 
         <label for="tamanhocamiseta">Tamanho da Camiseta (Kit)</label>
-        <input type="text" name="tamanhocamiseta" id="tamanhocamiseta" placeholder="Selecione">
+        <input type="text" name="tamanhocamiseta" id="tamanhocamiseta"
+               placeholder="Selecione">
+
+        <label for="categoria">Categoria / Faixa Etária</label>
+        <input type="text" name="categoria" id="categoria"
+               placeholder="Geral Masculino / 30-39 anos">
+
+        <div id="valor-inscricao">
+            <label>Valor da Inscrição:</label>
+            <label>R$ 89,90</label>
+        </div>
+
+        <label id="termos">
+            <input type="checkbox" name="termos">
+            Li e aceito os termos do regulamento da prova e declaração de saúde.
+        </label>
+
+        <button type="submit" id="btn-finalizar">
+            Finalizar e Ir para Pagamento
+        </button>
 
     </form>
 </section>
