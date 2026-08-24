@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Corrida } from '../models/Corrida';
 import { CorridaService } from '../../service/corrida.service';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-corrida',
@@ -17,11 +18,17 @@ export class CorridaComponent implements OnInit {
   corridas: Corrida [] = [];
 
 constructor(
-  private CorridaService: CorridaService
+  private CorridaService: CorridaService,
+  private router: Router
 ){ }
 
 ngOnInit(): void {
 
  this.corridas = this.CorridaService.listarCorrida();
+
+}
+
+irparainscricao(){
+  this.router.navigate(['/inscricoes'])
 }
 }
