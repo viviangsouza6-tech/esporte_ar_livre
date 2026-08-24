@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Corrida } from '../models/Corrida';
 import { CorridaService } from '../../service/corrida.service';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro-corridas',
@@ -18,7 +19,8 @@ corrida: Corrida = new Corrida();
 
 // Injeta o serviço de corrida no componente
 constructor(
-  private CorridaService: CorridaService
+  private CorridaService: CorridaService,
+  private router: Router
 ) {}
 
  // Função executada quando o botão "Cadastrar Corrida" é clicado
@@ -27,11 +29,9 @@ cadastrar (){
   // Envia a corrida preenchida para o serviço
   this.CorridaService.adicionarCorrida(this.corrida);
 
-  // Mostra no console os dados da corrida cadastrada
-  console.log('Corrida Cadastrada', this.corrida);
-
   // Cria uma nova corrida vazia para limpar o formulário
   this.corrida = new Corrida ();
 
+  this.router.navigate(['/corridadisponivel']);
 }
 }
