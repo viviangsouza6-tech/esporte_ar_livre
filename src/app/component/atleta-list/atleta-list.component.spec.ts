@@ -1,15 +1,12 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
 
-import { AtletaComponentComponent } from '../atleta-component/atleta-component.component';
+import { provideHttpClient } from '@angular/common/http';
 
 import { Atleta } from '../models/Atleta';
 
 import { AtletaServiceService } from '../../service/atleta-service.service';
 
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
-
-import { AtletaListComponent } from './atleta-list.component';
 
 describe(' AtletaServiceService', () => {
   let service:  AtletaServiceService;
@@ -20,7 +17,7 @@ describe(' AtletaServiceService', () => {
       providers: [
         AtletaServiceService,
       provideHttpClient(),
-      provideHttpClientTesting
+      provideHttpClientTesting ()
       ]
     })
 
@@ -29,7 +26,7 @@ describe(' AtletaServiceService', () => {
     httpMock = TestBed.inject(HttpTestingController)
   });
 
-
+//CALCULAR
   it('deve calcular a idade corretamente', ()=> {
     const resultado = service.calcularIdade('1976-05-05');
 
@@ -47,11 +44,11 @@ describe(' AtletaServiceService', () => {
           "bairro": "Centro",
           "cidade": "Aracaju",
           "uf": "Se",
-          "dataNascimento": "2000-02-25",
+         dataNascimento: "2000-02-25",
           "id": 1,
         },
         {
-          "nome": "Maria",
+        "nome": "Maria",
         "cpf": 11122233302,
         "sexo": "F",
         "cep": 49123123,
@@ -59,43 +56,100 @@ describe(' AtletaServiceService', () => {
         "bairro": "Centro",
         "cidade": "Aracaju",
         "uf": "Se",
-        "dataNascimento": "2010-02-20",
+       dataNascimento: "2010-02-20",
         "id": 2,
         }
 ]
-service.listarAtletas().subscribe(atleta=>{
+service.listarAtletas().subscribe(atletasMock=>{
   expect(atletasMock.length).toBe(2)
   expect(atletasMock[0].nome).toBe('João')
   expect(atletasMock[1].nome).toBe('Maria')
 })
-//const request = httpMock.expectOne('http://localhost:4200/cadastroatleta'
-const request = httpMock.expectOne('https://6a835ba6cb486d243403a4b5.mockapi.io/api/v1/apiv1​​​​')
-  
 
+//const request = httpMock.expectOne('http://localhost:4200/cadastroatleta')
+const request = httpMock.expectOne('https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta')
 
 expect(request.request.method).toBe('GET')
 
 request.flush(atletasMock)
 })
 
-  // DELETE
-  it('deve excluir um atleta', () => {
+  //POST
+  it('deve adicionar uma pessoa', () =>{
 
-    service.excluirAtleta(1).subscribe();
+    const atleta: Atleta = {
+        "nome": "Maria Flor",
+        "cpf": 12345678910,
+        "sexo": "M",
+        "cep": 49129123,
+        "bairro": "Centro",
+        "cidade": "Aracaju",
+        "uf": "Se",
+       dataNascimento: "2000-02-25",
+        "id": 3,
+        "ruaLogradouro": "Rua Sei lá da quantas"
+    }
 
+    service.salvarAtleta(atleta).subscribe(atletas=> {
+      
+      expect(atletas).toEqual(atletas);
 
-    const request = httpMock.expectOne(
-      'https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/1'
-    );
+    });
 
+    const request = httpMock.expectOne('https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta');
 
-    expect(request.request.method).toBe('DELETE');
+    expect(request.request.method).toBe('POST');
 
+    expect(request.request.body).toEqual(atleta);
 
-    request.flush(null);
+    request.flush(atleta);
 
   });
 
+  //PUT
+  it ('deve editar um atleta', () => {
 
+    const atleta: Atleta = {
+      "nome": "João Souza",
+      "cpf": 12345678910,
+      "sexo": "M",
+      "cep": 49129123,
+      "bairro": "Centro",
+      "cidade": "Aracaju",
+      "uf": "Se",
+     dataNascimento: "2000-02-25",
+      "id": 1,
+      "ruaLogradouro": "Rua Sei lá da quantas"
+    }
+
+    service.alterarAtleta(atleta).subscribe(atletas => {
+        
+      expect(atletas).toEqual(atleta);
+
+    });
+
+    const request = httpMock.expectOne('https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta');
+
+    expect(request.request.method).toBe('PUT');
+
+    expect(request.request.body).toEqual(atleta);
+
+    request.flush(atleta);
+
+  })
+
+//DELETE
+it('deve excluir um atleta', () => {
+  
+  service.excluirAtleta(1).subscribe();
+
+  const request = httpMock.expectOne('https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta')
+
+expect(request.request.method).toBe('DELETE');
+
+request.flush(null);
 
 });
+  
+}); 
+
