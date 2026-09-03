@@ -2,8 +2,9 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
-import { AtletaServiceService } from '../../service/atleta-service.service';
+import { AtletaListComponent } from '../atleta-list/atleta-list.component';
 import { Atleta } from '../models/Atleta';
+import { AtletaServiceService } from '../../service/atleta-service.service';
 
 @Component({
   selector: 'app-atleta-component',
@@ -16,13 +17,16 @@ import { Atleta } from '../models/Atleta';
 export class AtletaComponentComponent {
   //DECLARANDO ATRIBUTOS
   nome = ''
-  cpf = 0
+  cpf = ''
   sexo = ''
-  cep = 0
-  ruaLogradouro = ''
+  cep = ''
+  rua_logradouro = ''
   bairro = ''
   cidade = ''
   uf = ''
+  peso = 0.0
+  altura = 0.0
+  data_nascimento = ''
 
   idAtleta = 0
   editar = false
@@ -37,7 +41,7 @@ export class AtletaComponentComponent {
 
   //DECLARAÇÃO DAS FUNÇÕES
   exibirDados() {
-    console.log(this.nome, this.cpf, this.sexo, this.cep, this.ruaLogradouro, this.bairro, this.cidade, this.uf)
+    console.log(this.nome, this.cpf, this.sexo, this.cep, this.rua_logradouro, this.bairro, this.cidade, this.uf)
 
     this.limparDados()
   }
@@ -52,13 +56,16 @@ export class AtletaComponentComponent {
 
   limparDados() {
     this.nome = ''
-    this.cpf = 0
+    this.cpf = ''
     this.sexo = ''
-    this.cep = 0
-    this.ruaLogradouro = ''
+    this.cep = ''
+    this.rua_logradouro = ''
     this.bairro = ''
     this.cidade = ''
     this.uf = ''
+    this.peso = 0.0
+    this.altura = 0.0
+    this.data_nascimento = ''
 
   }
 
@@ -70,10 +77,13 @@ export class AtletaComponentComponent {
           this.cpf = dadosAtleta.cpf
           this.sexo = dadosAtleta.sexo
           this.cep = dadosAtleta.cep
-          this.ruaLogradouro = dadosAtleta.ruaLogradouro
+          this.rua_logradouro = dadosAtleta.rua_logradouro
           this.bairro = dadosAtleta.bairro
           this.cidade = dadosAtleta.cidade
           this.uf = dadosAtleta.uf
+          this.peso = dadosAtleta.peso
+          this.altura = dadosAtleta.altura
+          this.data_nascimento = dadosAtleta.data_nascimento
 
           // EXECUTA A DETECÇÂO DE ALTERAR MANUALMENTE
           this.cdr.detectChanges()
@@ -87,19 +97,24 @@ export class AtletaComponentComponent {
   enviarDadosAtleta() {
     const atleta = new Atleta()
     atleta.nome = this.nome
-    atleta.cpf = this.cpf
+    atleta.cpf = String(this.cpf)
     atleta.sexo = this.sexo
-    atleta.cep = this.cep
-    atleta.ruaLogradouro = this.ruaLogradouro
+    atleta.cep = String(this.cep)
+    atleta.rua_logradouro = this.rua_logradouro
     atleta.bairro = this.bairro
     atleta.cidade = this.cidade
     atleta.uf = this.uf
+    atleta.peso = this.peso
+    atleta.altura = this.altura
+    atleta.data_nascimento = this.data_nascimento
+
+    atleta.data_nascimento = this.data_nascimento !== '' ? this.data_nascimento : '2000-01-01'
 
 
     if (this.editar) {
       atleta.id = this.idAtleta
 
-      this.atletaService.alterarAtleta(atleta)
+      this.atletaService.atualizarAtleta(atleta)
         .subscribe({
           next: (resposta) => {
             console.log(resposta)
@@ -123,8 +138,6 @@ export class AtletaComponentComponent {
 
 
     this.limparDados()
-
-    this.atletaService.listarAtletas()
 
   }
 }

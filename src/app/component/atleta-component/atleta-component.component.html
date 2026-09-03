@@ -8,16 +8,26 @@
         <label for="cpf"> CPF: </label>
         <input type="text" name="cpf" id="cpf" [(ngModel)]= "cpf" class="input02" maxlength="11" required placeholder="Digite o cpf.">
 
+        <label for="data_nascimento"> Data de nascimento: </label>
+        <input type="text" name="data_nascimento" id="data_nascimento" [(ngModel)]= "data_nascimento" class="input02" maxlength="11" required placeholder="Digite a data de nascimento.">
+
         <label for="sexo"> Sexo: </label>
         <input type="radio" name="sexo" id="sexoM" [(ngModel)]= "sexo" class="radio01" required value="M"> Masculino
         <input type="radio" name="sexo" id="sexoF" [(ngModel)]= "sexo" class="radio01" required value="F"> Feminino
         <input type="radio" name="sexo" id="sexoN" [(ngModel)]= "sexo" class="radio01" required value="N"> Não Declarar.
 
+        <label for="peso"> Peso: </label>
+        <input type="text" name="peso" id="peso" [(ngModel)]= "peso" class="input01" maxlength="60" required placeholder="Digite o peso.">
+
+        <label for="altura"> Altura: </label>
+        <input type="text" name="altura" id="altura" [(ngModel)]= "altura" class="input01" maxlength="60" required placeholder="Digite o altura.">
+
+
         <label for="cep"> CEP: </label>
         <input type="text" name="cep" id="cep" [(ngModel)]= "cep" class="input02" maxlength="9" required placeholder="Digite o cep.">
 
         <label for="rua-logradouro"> Rua/Logradouro: </label>
-        <input type="text" name="rua-logradouro" id="rua-logradouro" [(ngModel)]= "ruaLogradouro" class="input01" maxlength="100" required placeholder="Digite a Rua ou o Logradouro.">
+        <input type="text" name="rua-logradouro" id="rua-logradouro" [(ngModel)]= "rua_logradouro" class="input01" maxlength="100" required placeholder="Digite a Rua ou o Logradouro.">
 
         <label for="bairro"> Bairro: </label>
         <input type="text" name="bairro" id="bairro" [(ngModel)]= "bairro" class="input01" maxlength="60" required placeholder="Digite o bairro.">
@@ -32,6 +42,7 @@
             <button type="submit" id="btnAdd"> {{ !editar ? 'Cadastrar' : 'Alterar'}} </button>
             <button type="reset" id="btnLimpar"> Limpar </button>
         </div>
+        
 
     </form>
 </section>

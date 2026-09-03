@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+
+    import { Injectable,inject } from '@angular/core';
 import { Atleta } from '../component/models/Atleta';
 import { HttpClient } from '@angular/common/http'
 import { Observable } from 'rxjs';
@@ -6,40 +7,44 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-
 export class AtletaServiceService {
 
-    constructor(private http: HttpClient) { }
+  private http = inject(HttpClient)
+  private readonly urlApi = 'http://127.0.0.1:8000/pessoa/'
 
-    listarAtletas(): Observable<Atleta[]> {
-        const urlApi = `http://127.0.0.1:8000/pessoa/`
-        return this.http.get<Atleta[]>(urlApi)
-    }
+  listarAtletas(): Observable<Atleta[]> {
+    return this.http.get<Atleta[]>(this.urlApi)
+  }
 
-    listarAtleta(idAtleta: number): Observable<Atleta> {
-        const urlApi = `http://127.0.0.1:8000/pessoa/${idAtleta}`
-        return this.http.get<Atleta>(urlApi)
-    }
+  listarAtleta(idAtleta: number): Observable<Atleta> {
+    return this.http.get<Atleta>(
+      `${this.urlApi}${idAtleta}`
+    )
+  }
 
-    salvarAtleta(atleta: Atleta): Observable<Atleta> {
-        const urlApi = `http://127.0.0.1:8000/pessoa/`
-        return this.http.post<Atleta>(urlApi, atleta)
-    }
+  salvarAtleta(atleta: Atleta): Observable<Atleta> {
+    return this.http.post<Atleta>(
+      this.urlApi,
+      atleta
+    )
+  }
 
-    excluirAtleta(idAtleta: number): Observable<Atleta> {
-        const urlApi = `http://127.0.0.1:8000/pessoa/${idAtleta}`
-        return this.http.delete<Atleta>(urlApi)
-    }
+  atualizarAtleta(atleta: Atleta): Observable<Atleta> {
+    return this.http.put<Atleta>(
+      `${this.urlApi}${atleta.id}`,
+      atleta
+    )
+  }
 
-    alterarAtleta(atleta: Atleta): Observable<Atleta> {
-        const urlApi = `https://6a84898853754283b0b898a3.mockapi.io/api/v1/atleta/${atleta.id}`
+  excluirAtleta(idAtleta: number): Observable<{ Mensagem: string }> {
+    return this.http.delete<{ Mensagem: string }>(
+      `${this.urlApi}${idAtleta}`
+    )
+  }
 
-        return this.http.post<Atleta>(urlApi, atleta)
-    }
-
-     //CALCULA A IDADE DO ATLETA
-  calcularIdade(datanascimento: string): number {
-    const nascimento = new Date(datanascimento + "T00:00:00")
+   //CALCULA A IDADE DO ATLETA
+   calcularIdade(data_nascimento: string): number {
+    const nascimento = new Date(data_nascimento + "T00:00:00")
 
     //PEGA A DATA ATUAL
     const hoje = new Date()
@@ -69,6 +74,8 @@ export class AtletaServiceService {
     return idade
   }
 }
+
+
 
 
 

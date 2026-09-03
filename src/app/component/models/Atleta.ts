@@ -1,12 +1,14 @@
 export class Atleta{
     id: number = 0
     nome: string = ''
-    cpf: number = 0
+    cpf: string = ''
     sexo: string = ''
-    cep: number = 0
-    ruaLogradouro: string = ''
+    peso: number = 0
+    altura: number =0
+    cep: string = ''
+    rua_logradouro: string = ''
     bairro: string = ''
     cidade: string = ''
     uf: string = ''
-    dataNascimento: string =''
+    data_nascimento: string =''
 }

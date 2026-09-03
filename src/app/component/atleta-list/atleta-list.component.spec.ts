@@ -47,7 +47,7 @@ const baseUrl = 'https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atle
         bairro: "Centro",
         cidade: "Aracaju",
         uf: "Se",
-        dataNascimento: "2000-02-25",
+        data_nascimento: "2000-02-25",
         id: 1,
       },
       {
@@ -59,7 +59,7 @@ const baseUrl = 'https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atle
         bairro: "Centro",
         cidade: "Aracaju",
         uf: "Se",
-        dataNascimento: "2010-02-20",
+        data_nascimento: "2010-02-20",
         id: 2,
       }
     ];
@@ -85,9 +85,9 @@ const baseUrl = 'https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atle
       bairro: "Centro",
       cidade: "Aracaju",
       uf: "Se",
-      dataNascimento: "2000-02-25",
+      data_nascimento: "2000-02-25",
       id: 3,
-      ruaLogradouro: "Rua Sei lá da quantas"
+      rua_logradouro: "Rua Sei lá da quantas"
     };
 
     service.salvarAtleta(atleta).subscribe(res => {
@@ -104,18 +104,18 @@ const baseUrl = 'https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atle
 it('deve editar um atleta', () => {
   const atleta: Atleta = {
     nome: "João Souza",
-    cpf: 12345678910,
+    cpf: '2345678910',
     sexo: "M",
-    cep: 49129123,
+    cep: '49129123',
     bairro: "Centro",
     cidade: "Aracaju",
     uf: "Se",
-    dataNascimento: "2000-02-25",
+    data_nascimento: "2000-02-25",
     id: 1,
-    ruaLogradouro: "Rua Sei lá da quantas"
+    rua_logradouro: "Rua Sei lá da quantas"
   };
 
-  service.alterarAtleta(atleta).subscribe(atletas => {
+  service.atualizarAtleta(atleta).subscribe(atletas => {
     expect(atletas).toEqual(atleta);
   });
 
