@@ -1,62 +1,79 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Atleta } from '../models/Atleta';
 import { AtletaServiceService } from '../../service/atleta-service.service';
 import { Router } from '@angular/router';
-import { signal } from '@angular/core';
 
 @Component({
   selector: 'app-atleta-list-component',
+  standalone: true,
   imports: [],
   templateUrl: './atleta-list.component.html',
-  styleUrl: './atleta-list.component.css',
-  standalone: true
+  styleUrl: './atleta-list.component.css'
 })
+export class AtletaListComponent implements OnInit {
 
-export class AtletaListComponent {
-
-  //listaAtletas: Atleta[] = []
   listaAtletas = signal<Atleta[]>([]);
 
-  constructor(private listaService: AtletaServiceService, private router: Router) { }
+  constructor(
+    private listaService: AtletaServiceService,
+    private router: Router
+  ) {}
 
-  ngOnInit(){
-    this.listar()
+  ngOnInit(): void {
+    this.listar();
   }
-  
-  listar() {
-    this.listaService.listarAtletas()
-      .subscribe({
-        next: (dadosAtletas) => {
-          //this.listaAtletas = [...dadosAtletas].sort((a, b) => a.nome.localeCompare(b.nome))
-          this.listaAtletas.set([...dadosAtletas].sort((a, b) => a.nome.localeCompare(b.nome)))
+
+  listar(): void {
+
+    this.listaService.listarAtletas().subscribe({
+
+      next: (dadosAtletas) => {
+
+        console.log('ATLETAS RECEBIDOS:', dadosAtletas);
+
+        this.listaAtletas.set(
+          [...dadosAtletas].sort((a, b) =>
+            a.nome.localeCompare(b.nome)
+          )
+        );
+
+      },
+
+      error: (msgErro) => {
+        console.log('ERRO AO LISTAR ATLETAS:', msgErro);
+      }
+
+    });
+  }
+
+  excluir(id: number): void {
+
+    if (confirm('Deseja Excluir o Atleta?')) {
+
+      this.listaService.excluirAtleta(id).subscribe({
+
+        next: (resposta) => {
+
+          console.log('Excluído com Sucesso!!!', resposta);
+
+          this.listar();
 
         },
+
         error: (msgErro) => {
-          console.log("Erro ao listar Atletas ", msgErro)
+          console.log('ERRO AO EXCLUIR ATLETA:', msgErro);
         }
-      })
 
-  }
-
-  excluir(id: number) {
-    if (confirm("Deseja Excluir o Atleta?")) {
-      this.listaService.excluirAtleta(id)
-        .subscribe({
-          next: (resposta) => {
-            console.log("Excluído com Sucesso!!! ", resposta)
-
-            this.listar()
-          },
-          error: (msgErro) => {
-            console.log("Erro ao listar Atletas ", msgErro)
-          }
-        })
+      });
     }
   }
 
-  carregaDadosAtletaForm(atleta: Atleta) {
-    this.router.navigate(['/cadastroAtleta', atleta.id])
+  carregaDadosAtletaForm(atleta: Atleta): void {
+
+    this.router.navigate([
+      '/cadastroAtleta',
+      atleta.id
+    ]);
 
   }
-
 }
