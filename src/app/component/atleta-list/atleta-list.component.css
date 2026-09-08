@@ -1,50 +1,195 @@
 #section-lista-Atleta {
-    width: 1000px;
-    min-height: 550px;
-    margin: 20px auto;
-    padding: 25px;
-    color: var(--cor-primaria);
-    font-size: 20px;
-}
 
-.atleta-item {
+    width: 92%;
+  
+    max-width: 1100px;
+  
+    margin: 40px auto;
+  
+    padding: 30px;
+  
+    background: white;
+  
+    border-radius: 20px;
+  
+    box-shadow:
+      0 10px 30px
+      rgba(0, 0, 0, 0.10);
+  
+    box-sizing: border-box;
+  }
+  
+  
+  /* TÍTULO */
+  
+  #section-lista-Atleta h2 {
+  
+    margin: 0 0 25px;
+  
+    text-align: center;
+  
+    font-size: 30px;
+  
+    color: #333;
+  }
+  
+  
+  /* TABELA */
+  
+  #section-lista-Atleta table {
+  
     width: 100%;
-    min-height: 35px;
-    padding: 10px 15px;
-    margin: 20px 0px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.atleta-item:hover {
-    background-color: var(--cor01);
-}
-
-.span-dados-atleta {
-    width: 90%;
-    height: 100%;
-}
-
-.span-lnk-atletas {
-    width: 10%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-
-}
-
-.lnk-atleta {
-    text-decoration: none;
+  
+    border-collapse: collapse;
+  
+    overflow: hidden;
+  
+    border-radius: 12px;
+  }
+  
+  
+  /* CABEÇALHO */
+  
+  #section-lista-Atleta thead {
+  
+    background: #8b5cf6;
+  
+    color: white;
+  }
+  
+  
+  #section-lista-Atleta th {
+  
+    padding: 16px;
+  
+    text-align: left;
+  
+    font-size: 15px;
+  
+    font-weight: 600;
+  }
+  
+  
+  /* CÉLULAS */
+  
+  #section-lista-Atleta td {
+  
+    padding: 15px 16px;
+  
+    border-bottom:
+      1px solid #eeeeee;
+  
+    color: #444;
+  
+    font-size: 15px;
+  }
+  
+  
+  /* HOVER */
+  
+  #section-lista-Atleta tbody tr {
+  
+    transition: 0.2s;
+  }
+  
+  
+  #section-lista-Atleta tbody tr:hover {
+  
+    background: #faf7ff;
+  }
+  
+  
+  /* BOTÕES */
+  
+  #section-lista-Atleta button {
+  
+    border: none;
+  
+    padding: 9px 14px;
+  
+    margin-right: 7px;
+  
+    border-radius: 8px;
+  
+    font-size: 13px;
+  
+    font-weight: 600;
+  
     cursor: pointer;
-    font-weight: bold;
-}
-
-.lnk-alterar {
-    color: var(--botao02);
-}
-
-.lnk-excluir {
-    color: var(--botao01);
-}
+  
+    transition: 0.2s;
+  }
+  
+  
+  /* ALTERAR */
+  
+  .btn-alterar {
+  
+    background: #8b5cf6;
+  
+    color: white;
+  }
+  
+  
+  .btn-alterar:hover {
+  
+    background: #7c3aed;
+  
+    transform: translateY(-1px);
+  }
+  
+  
+  /* EXCLUIR */
+  
+  .btn-excluir {
+  
+    background: #fee2e2;
+  
+    color: #dc2626;
+  }
+  
+  
+  .btn-excluir:hover {
+  
+    background: #fecaca;
+  
+    transform: translateY(-1px);
+  }
+  
+  
+  /* NENHUM ATLETA */
+  
+  .nenhum-atleta {
+  
+    padding: 30px !important;
+  
+    text-align: center;
+  
+    color: #888 !important;
+  
+    font-size: 16px !important;
+  }
+  
+  
+  /* RESPONSIVO */
+  
+  @media (max-width: 700px) {
+  
+    #section-lista-Atleta {
+  
+      width: 95%;
+  
+      padding: 15px;
+  
+      overflow-x: auto;
+  
+    }
+  
+  
+    #section-lista-Atleta table {
+  
+      min-width: 700px;
+  
+    }
+  
+  }

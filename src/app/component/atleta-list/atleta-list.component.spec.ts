@@ -60,7 +60,7 @@ describe('AtletaServiceService', () => {
         cidade: 'Aracaju',
         uf: 'SE',
         data_nascimento: '2000-02-25',
-        id: 1,
+        idpesssoa: 1,
         peso: 70,
         altura: 1.75
       },
@@ -75,7 +75,7 @@ describe('AtletaServiceService', () => {
         cidade: 'Aracaju',
         uf: 'SE',
         data_nascimento: '2010-02-20',
-        id: 2,
+        idpesssoa: 2,
         peso: 60,
         altura: 1.65
       }
@@ -114,7 +114,7 @@ describe('AtletaServiceService', () => {
       cidade: 'Aracaju',
       uf: 'SE',
       data_nascimento: '2000-02-25',
-      id: 3,
+      idpesssoa: 3,
       rua_logradouro: 'Rua Sei la',
       peso: 65,
       altura: 1.68
@@ -153,7 +153,7 @@ describe('AtletaServiceService', () => {
       cidade: 'Aracaju',
       uf: 'SE',
       data_nascimento: '2000-02-25',
-      id: 1,
+      idpesssoa: 1,
       rua_logradouro: 'Rua Sei la',
       peso: 70,
       altura: 1.75
@@ -169,7 +169,7 @@ describe('AtletaServiceService', () => {
 
 
     const request = httpMock.expectOne(
-      `${baseUrl}${atleta.id}`
+      `${baseUrl}${atleta.idpesssoa}`
     );
 
 
@@ -185,14 +185,14 @@ describe('AtletaServiceService', () => {
   // TESTE DELETE
   it('deve excluir um atleta', () => {
 
-    const idParaExcluir = 1;
+    const idpessoaParaExcluir = 1;
 
 
-    service.excluirAtleta(idParaExcluir).subscribe();
+    service.excluirAtleta(idpessoaParaExcluir).subscribe();
 
 
     const request = httpMock.expectOne(
-      `${baseUrl}/${idParaExcluir}`
+      `${baseUrl}/${idpessoaParaExcluir}`
     );
 
 

@@ -1,45 +1,217 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Atleta } from '../component/models/Atleta';
+import { TestBed } from '@angular/core/testing';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AtletaServiceService {
+import {
+  HttpTestingController,
+  provideHttpClientTesting
+} from '@angular/common/http/testing';
 
-  // Defina a URL base centralizada
-  private readonly API_URL = 'https://6a84898853754283b0b898a3.mockapi.io/api/v1/atleta';
+import {
+  provideHttpClient
+} from '@angular/common/http';
 
-  constructor(private http: HttpClient) { }
+import {
+  AtletaServiceService
+} from './atleta-service.service';
 
-  calcularIdade(dataNascimento: string): number {
-    const hoje = new Date();
-    const nascimento = new Date(dataNascimento);
-    let idade = hoje.getFullYear() - nascimento.getFullYear();
-    const m = hoje.getMonth() - nascimento.getMonth();
+import {
+  Atleta
+} from '../component/models/Atleta';
 
-    if (m < 0 || (m === 0 && hoje.getDate() < nascimento.getDate())) {
-      idade--;
+
+describe('AtletaServiceService', () => {
+
+  let service: AtletaServiceService;
+
+  let httpMock: HttpTestingController;
+
+
+  const API_URL =
+    'http://127.0.0.1:8000/pessoa/';
+
+
+  beforeEach(() => {
+
+    TestBed.configureTestingModule({
+
+      providers: [
+
+        AtletaServiceService,
+
+        provideHttpClient(),
+
+        provideHttpClientTesting()
+
+      ]
+
+    });
+
+
+    service =
+      TestBed.inject(
+        AtletaServiceService
+      );
+
+
+    httpMock =
+      TestBed.inject(
+        HttpTestingController
+      );
+
+  });
+
+
+  afterEach(() => {
+
+    httpMock.verify();
+
+  });
+
+
+  it(
+    'deve criar o serviço',
+    () => {
+
+      expect(service)
+        .toBeTruthy();
+
     }
-    return idade;
-  }
+  );
 
-  listarAtletas(): Observable<Atleta[]> {
-    return this.http.get<Atleta[]>(this.API_URL);
-  }
 
-  salvarAtleta(atleta: Atleta): Observable<Atleta> {
-    return this.http.post<Atleta>(this.API_URL, atleta);
-  }
+  it(
+    'deve listar os atletas',
+    () => {
 
-  alterarAtleta(atleta: Atleta): Observable<Atleta> {
-    // Garanta que está passando o ID na URL para o método PUT
-    return this.http.put<Atleta>(`${this.API_URL}/${atleta.id}`, atleta);
-  }
+      const atletas:
+        Atleta[] = [];
 
-  excluirAtleta(id: number): Observable<void> {
-    // Garanta que está passando o ID na URL para o método DELETE
-    return this.http.delete<void>(`${this.API_URL}/${id}`);
-  }
-}
+
+      service
+        .listarAtletas()
+        .subscribe(
+          (resposta) => {
+
+            expect(resposta)
+              .toEqual(atletas);
+
+          }
+        );
+
+
+      const requisicao =
+        httpMock.expectOne(
+          API_URL
+        );
+
+
+      expect(
+        requisicao.request.method
+      )
+        .toBe('GET');
+
+
+      requisicao.flush(
+        atletas
+      );
+
+    }
+  );
+
+
+  it(
+    'deve salvar um atleta',
+    () => {
+
+      const atleta =
+        new Atleta();
+
+
+      atleta.nome =
+        'João da Silva';
+
+      atleta.cpf =
+        '12345678900';
+
+      atleta.sexo =
+        'M';
+
+      atleta.cep =
+        '49000000';
+
+      atleta.rua_logradouro =
+        'Rua A';
+
+      atleta.bairro =
+        'Centro';
+
+      atleta.cidade =
+        'Aracaju';
+
+      atleta.uf =
+        'SE';
+
+      atleta.peso =
+        70;
+
+      atleta.altura =
+        1.75;
+
+      atleta.data_nascimento =
+        '2000-01-01';
+
+
+      service
+        .salvarAtleta(atleta)
+        .subscribe(
+          (resposta) => {
+
+            expect(resposta)
+              .toEqual(atleta);
+
+          }
+        );
+
+
+      const requisicao =
+        httpMock.expectOne(
+          API_URL
+        );
+
+
+      expect(
+        requisicao.request.method
+      )
+        .toBe('POST');
+
+
+      expect(
+        requisicao.request.body
+      )
+        .toEqual(atleta);
+
+
+      requisicao.flush(
+        atleta
+      );
+
+    }
+  );
+
+
+  it(
+    'deve calcular a idade',
+    () => {
+
+      const idade =
+        service.calcularIdade(
+          '2000-01-01'
+        );
+
+
+      expect(idade)
+        .toBeGreaterThanOrEqual(25);
+
+    }
+  );
+
+});

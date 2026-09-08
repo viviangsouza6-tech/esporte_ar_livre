@@ -19,14 +19,14 @@ describe('CorridaComponent', () => {
 
       return [
         {
-          id: 1,
+          idpessoacorrida: 1,
           descricao: 'Corrida de Aracaju',
           data: '2026-09-10',
           distancia: 5
         },
 
         {
-          id: 2,
+          idpessoacorrida: 2,
           descricao: 'Corrida SENAI',
           data: '2026-10-15',
           distancia: 10

@@ -1,18 +1,61 @@
 <section id="form">
-    <h2> Cadastro de Corrida </h2>
+    <h2>Cadastro de Corrida</h2>
 
     <form id="form-corridas">
-        <label for="descricao"> Descrição da Corrida: </label>
-        <input type="text" name="descricao" id="descricao" [(ngModel)]="corrida.descricao" class="input01" maxlength="600" required placeholder="Ex: 5° Maratona Nortuna da Cidade" >
 
-        <label for="datadacorrida"> Data da Corrida: </label>
-        <input type="date" name="datadacorrida" id="datadacorrida" [(ngModel)]="corrida.data" class="input02" >
+        <label for="descricao">Descrição da Corrida:</label>
+        <input
+            type="text"
+            name="descricao"
+            id="descricao"
+            [(ngModel)]="corrida.descricao"
+            class="input01"
+            maxlength="600"
+            required
+            placeholder="Ex: 5° Maratona Noturna da Cidade"
+        >
 
-        <label for="distancias"> Distâncias Disponíveis: </label>
-        <input type="checkbox" name="distancias" id="distancias" [(ngModel)]="corrida.distancia5" class="input02"> 5km
-        <input type="checkbox" name="distancias" id="distancias" [(ngModel)]="corrida.distancia10"class="input02"> 10km
-        <input type="checkbox" name="distancias" id="distancias" [(ngModel)]="corrida.distancia25"class="input02"> 25km
+        <label for="datadacorrida">Data da Corrida:</label>
+        <input
+            type="date"
+            name="datadacorrida"
+            id="datadacorrida"
+            [(ngModel)]="corrida.data"
+            class="input02"
+        >
 
-        <button type="button" (click)="cadastrar()"> Cadastrar Corrida </button>
+        <label>Distâncias Disponíveis:</label>
+
+        <input
+            type="checkbox"
+            name="distancia5"
+            id="distancia5"
+            [(ngModel)]="corrida.distancia5"
+            class="input02"
+        >
+        <label for="distancia5">5km</label>
+
+        <input
+            type="checkbox"
+            name="distancia10"
+            id="distancia10"
+            [(ngModel)]="corrida.distancia10"
+            class="input02"
+        >
+        <label for="distancia10">10km</label>
+
+        <input
+            type="checkbox"
+            name="distancia25"
+            id="distancia25"
+            [(ngModel)]="corrida.distancia25"
+            class="input02"
+        >
+        <label for="distancia25">25km</label>
+
+        <button type="button" (click)="cadastrar()">
+            Cadastrar Corrida
+        </button>
+
     </form>
 </section>
